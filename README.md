@@ -1,10 +1,11 @@
-# Fylo Website
+# Personal Portfolio Website
 
 ## Architecture: Modular Feature-Based
 
 This project follows a strict **Modular Feature-Based Architecture** to ensure scalability and maintainability.
 
 ### Folder Structure
+
 - `src/features/`: Core business logic and UI organized by feature (e.g., `landing-page`).
   - `pages/`: Feature-specific route components.
   - `components/`: Local UI components used only within this feature.
@@ -19,6 +20,7 @@ This project follows a strict **Modular Feature-Based Architecture** to ensure s
 - `src/config/`: Environment variable validation (Zod).
 
 ### Tech Stack
+
 - **Framework:** Vue 3 (Composition API)
 - **Styling:** Tailwind CSS v4
 - **Build Tool:** Vite
@@ -26,6 +28,7 @@ This project follows a strict **Modular Feature-Based Architecture** to ensure s
 - **Validation:** Zod
 
 ### Development
+
 ```bash
 bun install
 bun run dev
