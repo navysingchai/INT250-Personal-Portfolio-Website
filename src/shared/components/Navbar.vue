@@ -1,6 +1,6 @@
 
 <script setup>
-import { ref, onMounted, onUnmounted, inject } from 'vue';
+import { ref, onMounted, onUnmounted, inject, watch } from 'vue';
 import { Sun, Moon, Menu, X, Mail } from 'lucide-vue-next';
 
 const scrolled = ref(false);
@@ -25,6 +25,15 @@ onMounted(() => {
 
 onUnmounted(() => {
   window.removeEventListener('scroll', handleScroll);
+  document.body.style.overflow = '';
+});
+
+watch(isMenuOpen, (val) => {
+  if (val) {
+    document.body.style.overflow = 'hidden';
+  } else {
+    document.body.style.overflow = '';
+  }
 });
 </script>
 
@@ -32,17 +41,23 @@ onUnmounted(() => {
   <header
     class="fixed top-0 left-0 right-0 w-full z-50 transition-all duration-500"
     :class="[
-      scrolled 
-        ? 'bg-white/80 dark:bg-brand-blue/80 backdrop-blur-xl py-4 shadow-lg border-b border-brand-blue/5 dark:border-white/5' 
-        : 'bg-transparent py-6 border-b border-transparent'
+      isMenuOpen 
+        ? 'bg-white dark:bg-brand-blue py-4 shadow-lg border-b border-brand-blue/5 dark:border-white/5'
+        : scrolled
+          ? 'bg-white/95 dark:bg-brand-blue/95 backdrop-blur-xl py-4 shadow-lg border-b border-brand-blue/5 dark:border-white/5' 
+          : 'bg-transparent py-6 border-b border-transparent'
     ]"
   >
     <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-3 group transition-all duration-300">
+      <a 
+        href="#" 
+        @click="isMenuOpen = false"
+        class="flex items-center gap-3 group transition-all duration-300 z-50"
+      >
         <div class="relative w-10 h-10 overflow-hidden rounded-full border-2 border-brand-blue/10 dark:border-white/10 group-hover:border-brand-blue dark:group-hover:border-white transition-all duration-300 shadow-md">
           <img src="/profile.png" alt="Navy" class="w-full h-full object-cover" />
         </div>
-        <span class="text-xl font-bold text-brand-blue dark:text-white tracking-tighter">
+        <span class="text-xl font-bold text-brand-blue dark:text-white tracking-tighter whitespace-nowrap">
           Navy <span class="text-brand-blue/50 dark:text-white/50 group-hover:text-brand-blue dark:group-hover:text-white transition-colors duration-300">(V)</span>
         </span>
       </a>
@@ -62,7 +77,7 @@ onUnmounted(() => {
       <div class="flex items-center gap-6">
         <button
           @click="toggleTheme"
-          class="relative w-10 h-10 flex items-center justify-center rounded-full hover:bg-brand-blue/5 dark:hover:bg-white/5 transition-all duration-300 overflow-hidden"
+          class="relative w-10 h-10 flex items-center justify-center rounded-full hover:bg-brand-blue/5 dark:hover:bg-white/5 transition-all duration-300 overflow-hidden z-50"
           aria-label="Toggle theme"
         >
           <Sun v-if="isDark" class="w-5 h-5 text-white" />
@@ -71,7 +86,7 @@ onUnmounted(() => {
         
         <a 
           href="mailto:navysingchai@gmail.com"
-          class="hidden sm:flex items-center gap-2 text-xs uppercase tracking-widest font-black bg-brand-blue dark:bg-white text-white dark:text-brand-blue px-6 py-3 rounded-full hover:shadow-2xl hover:scale-105 active:scale-95 transition-all duration-300"
+          class="hidden md:flex items-center gap-2 text-xs uppercase tracking-widest font-black bg-brand-blue dark:bg-white text-white dark:text-brand-blue px-6 py-3 rounded-full hover:shadow-2xl hover:scale-105 active:scale-95 transition-all duration-300 z-50"
         >
           <Mail class="w-4 h-4" />
           Contact
@@ -89,7 +104,7 @@ onUnmounted(() => {
 
     <!-- Mobile Menu Overlay -->
     <Transition name="fade">
-      <div v-if="isMenuOpen" class="fixed inset-0 bg-white dark:bg-brand-dark z-40 md:hidden flex flex-col items-center justify-center gap-8">
+      <div v-if="isMenuOpen" class="fixed inset-0 bg-white dark:bg-brand-dark z-40 md:hidden flex flex-col items-center justify-start pt-32 gap-8 overflow-y-auto">
         <a 
           v-for="item in navItems" 
           :key="item.href" 
